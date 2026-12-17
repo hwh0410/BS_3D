@@ -1,11 +1,11 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>佰盛生質能中心｜V0.9.3</title><style>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>佰盛生質能中心｜V0.9.4</title><style>
 *{box-sizing:border-box}body{margin:0;font:14px system-ui,"Noto Sans TC",sans-serif;color:#233d42;background:#edf2ef}header{padding:18px 24px;background:white;border-bottom:1px solid #dce5df}h1{font-size:23px;margin:4px 0}small{color:#58736b}main{max-width:1600px;margin:auto;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:12px}.panel{background:#fff;border:1px solid #dce5df;border-radius:12px;overflow:hidden}.toolbar{display:flex;gap:8px;flex-wrap:wrap;padding:10px;border-bottom:1px solid #dce5df}button,a,select,input{font:inherit}button,.link{border:1px solid #cddbd1;border-radius:7px;padding:8px 12px;background:white;color:#284b43;text-decoration:none;cursor:pointer}button:hover,.link:hover{background:#eaf4ee}button.active{background:#2f7663;color:white}#view{position:relative;height:73vh;min-height:420px;background:#dceaf5;overflow:hidden}canvas{display:block;width:100%;height:100%;touch-action:none}#status{position:absolute;bottom:12px;left:12px;right:12px;max-width:760px;background:#fffffff0;border:1px solid #dce5df;border-radius:8px;padding:10px;pointer-events:none;font-size:12px}#tip{position:absolute;background:#173d36f5;color:white;padding:10px 13px;line-height:1.6;border-radius:7px;pointer-events:none;max-width:280px;font-size:12px}#tip strong{display:block;font-size:14px}aside{padding:16px}h2{font-size:16px;margin:0 0 12px}h3{font-size:13px;margin:16px 0 7px}.note{background:#f2f6f3;padding:10px;border-radius:8px;line-height:1.7;font-size:12px}details{border:1px solid #dce5df;border-radius:7px;padding:8px;margin:8px 0}summary{cursor:pointer;font-weight:600}label{display:flex;gap:8px;align-items:center;margin:7px 0;font-size:12px}input[type=search],select{width:100%;padding:7px;border:1px solid #ccd9d0;border-radius:6px;margin:6px 0}.warn{font-size:12px;color:#866629;line-height:1.6}#tip[hidden]{display:none}@media(max-width:850px){main{grid-template-columns:1fr;padding:8px}#view{height:60vh;min-height:340px}}
 .preset-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:10px 0}.document-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}.document-grid a{font-size:12px;color:#28594c}.legend,.warn{font-size:12px;line-height:1.7}.swatch{display:inline-block;width:12px;height:12px;margin-right:6px}#labels{position:absolute;inset:0;pointer-events:none}#labels button{position:absolute;transform:translate(-50%,-100%);padding:3px 5px;font-size:10px;white-space:nowrap;pointer-events:auto;background:#ffffffde;border-radius:4px}#tip,#status{z-index:3}
 body{overflow:hidden}header{display:flex;align-items:center;gap:16px;padding:13px 22px}h1{font-size:21px;margin:0}header small{margin-left:auto}main{max-width:none;height:calc(100dvh - 58px);grid-template-columns:minmax(0,1fr) 270px;padding:12px}.stage{display:flex;flex-direction:column;min-width:0}#view{flex:1;height:auto;min-height:0;background:#e4edf0}.toolbar{align-items:center}.toolbar button{font-size:13px}.toolbar .zoom{margin-left:auto}.hoverTag{pointer-events:none;z-index:3;transform:none!important;max-width:calc(100% - 16px);white-space:normal!important;overflow-wrap:anywhere}.tag{position:absolute;background:#17383def;color:white;font-size:12px;padding:7px 10px;border-radius:6px;transform:translate(-50%,-100%);white-space:nowrap}
 aside.panel{overflow:auto}aside button,aside p,aside small,aside a{font-size:12px;line-height:1.55}aside h2{margin:0 0 10px}aside label{font-size:13px;margin:11px 0}aside input{accent-color:#28735e}aside summary{font-size:13px}aside details{padding:10px}aside a{color:#20634e}#info{white-space:pre-line;overflow-wrap:anywhere;margin:12px 0 16px}#info:empty{display:none}.dot{width:10px;height:10px;border-radius:50%}#hint{position:absolute;bottom:10px;left:12px;color:#264a42;padding:6px 9px;font-size:12px;background:#ffffffdf;border-radius:6px;pointer-events:none}#status{z-index:5}#tools{display:flex}.row93{display:flex;justify-content:space-between;align-items:center}.row93 button{border:0;color:#246751;padding:0}.row93 h2{margin:0}#flowSummary{font-size:12px;color:#56736b}#retry{position:absolute;top:12px;left:12px}#retry[hidden]{display:none}
-@media(max-width:850px){body{overflow:auto}header{padding:12px}h1{font-size:17px}main{height:auto;grid-template-columns:1fr;padding:7px;gap:8px}#view{height:57dvh;min-height:320px;flex:none}.toolbar{gap:5px;padding:7px}.toolbar button{padding:7px 9px}#hint{font-size:10px}aside.panel{overflow:visible}header small{font-size:11px}}</style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script></head><body><header><h1>佰盛果菜廢棄物生質能中心</h1><small>3D 配置 · V0.9.3</small></header><main><section class="panel stage"><div class="toolbar" id="tools"><button id="iso">全廠鳥瞰</button><button id="top">俯視</button><button id="focus">貨櫃區</button><button id="liq93">沼液區</button><button id="well93">收集井</button><button class="zoom" aria-label="放大" id="plus93">＋</button><button aria-label="縮小" id="minus93">－</button></div><div id="view"><div id="labels"></div><div id="hint">拖曳旋轉 · 滾輪縮放 · 點選查看設備或管線</div><div id="status">載入模型…</div><button id="retry" hidden>重新載入</button></div></section>
+@media(max-width:850px){body{overflow:auto}header{padding:12px}h1{font-size:17px}main{height:auto;grid-template-columns:1fr;padding:7px;gap:8px}#view{height:57dvh;min-height:320px;flex:none}.toolbar{gap:5px;padding:7px}.toolbar button{padding:7px 9px}#hint{font-size:10px}aside.panel{overflow:visible}header small{font-size:11px}}</style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script></head><body><header><h1>佰盛果菜廢棄物生質能中心</h1><small>3D 配置 · V0.9.4</small></header><main><section class="panel stage"><div class="toolbar" id="tools"><button id="iso">全廠鳥瞰</button><button id="top">俯視</button><button id="focus">貨櫃區</button><button id="liq93">沼液區</button><button id="well93">收集井</button><button id="spr94">只看噴淋</button><button class="zoom" aria-label="放大" id="plus93">＋</button><button aria-label="縮小" id="minus93">－</button></div><div id="view"><div id="labels"></div><div id="hint">拖曳旋轉 · 滾輪縮放 · 點選查看設備或管線</div><div id="status">載入模型…</div><button id="retry" hidden>重新載入</button></div></section>
 <aside class="panel"><div class="row93"><h2>沼液管線</h2><button id="toggle93">全部隱藏</button></div>
-<label><input id="sys930" type="checkbox" checked><i class="dot" style="background:#1168ae"></i>重力收集</label><label><input id="sys931" type="checkbox" checked><i class="dot" style="background:#00896a"></i>井泵輸送</label><label><input id="sys932" type="checkbox" checked><i class="dot" style="background:#d3611f"></i>加熱循環</label>
+<label><input id="sys930" type="checkbox" checked><i class="dot" style="background:#1168ae"></i>重力收集</label><label><input id="sys931" type="checkbox" checked><i class="dot" style="background:#00896a"></i>井泵輸送</label><label><input id="sys932" type="checkbox" checked><i class="dot" style="background:#d3611f"></i>加熱循環</label><label><input id="sys933" type="checkbox" checked><i class="dot" style="background:#8238cb"></i>噴淋分配</label>
 <label><input id="wellCut" type="checkbox">地下收集井透視</label><p id="flowSummary">等待接點定位</p><div id="info" class="note"></div>
 <details><summary>設備與地形</summary><label><input id="isolate" type="checkbox">只看原始工程模型</label><label><input id="naturalTerrain" type="checkbox">自然地形推估</label><div id="layers"></div></details>
 <details><summary>接管點</summary><p id="pipeStatus"></p><select aria-label="設備分區" id="area" style="width:100%;padding:7px;margin-bottom:6px"></select><select aria-label="接管點" id="portChoice" style="width:100%;padding:8px"></select><p><button id="goPort">定位接管</button> <button id="savePorts">匯出 JSON</button></p><label><input id="showNew" type="checkbox" checked>顯示接管審查層</label><label><input id="ref090" type="checkbox">包含舊模型參考點（青色）</label><label><input id="showOld" type="checkbox">顯示舊版接點（灰色）</label><p id="portInfo"></p></details>
@@ -584,21 +584,27 @@ function refreshPiping(){
  ghosts.forEach(({p,m})=>{const v=pipeAnchor(p);m.visible=!!v&&el('showOld').checked;if(v){m.position.copy(v);count++}});
  syncReview();if(reviews.length)el('pipeStatus').textContent=reviews.filter(a=>!a.source).length+' 個候選法蘭 · '+reviews.filter(a=>a.source).length+' 個參考點 · 舊版定位 '+count+'/'+prior.length+'';
 }
-const flowData93=[], groups93=[0,1,2].map(()=>new T.Group());
+const flowData93=[], groups93=[0,1,2,3].map(()=>new T.Group());
 const switches93=groups93.map((_,i)=>el('sys93'+i));
-const mats93=[0x1168ae,0x00896a,0xd3611f].map(color=>new T.MeshStandardMaterial({color,roughness:.52}));
+const mats93=[0x1168ae,0x00896a,0xd3611f,0x8238cb].map(color=>new T.MeshStandardMaterial({color,roughness:.52}));
 function display93(){
  groups93.forEach((g,i)=>g.visible=switches93[i].checked&&!el('isolate').checked);
  const cut=el('wellCut').checked,m=mats93[0];
  m.transparent=cut;m.opacity=cut?.85:1;m.depthTest=m.depthWrite=!cut;m.needsUpdate=true;
  groups93[0].traverse(o=>o.renderOrder=cut?100:0);
- el('toggle93').textContent=switches93.some(c=>c.checked)?'全部隱藏':'全部顯示';
+ el('toggle93').textContent=switches93.every(c=>c.checked)?'全部隱藏':'全部顯示';
 }
 [...switches93,el('wellCut'),el('isolate')].forEach(c=>c.addEventListener('change',display93));
-el('toggle93').onclick=()=>{const on=!switches93.some(c=>c.checked);switches93.forEach(c=>c.checked=on);display93()};
+el('toggle93').onclick=()=>{const on=!switches93.every(c=>c.checked);switches93.forEach(c=>c.checked=on);display93()};
 el('liq93').onclick=()=>pose([2,13,9],[-10.5,2,-1]);
 el('well93').onclick=()=>{el('wellCut').checked=switches93[0].checked=true;display93();pose([-4,8,1],[-7.3,0,0])};
 for(const [id,k] of [['plus93',.8],['minus93',1.25]])el(id).onclick=()=>{camera.position.sub(controls.target).multiplyScalar(k).add(controls.target);controls.update()};
+el('spr94').onclick=()=>{
+ if(el('isolate').checked)el('isolate').click();
+ switches93.forEach((c,i)=>c.checked=i===3);el('wellCut').checked=false;display93();
+ const k=Math.max(1,1.42/camera.aspect);
+ pose([-3-7*k,1+13*k,10*k],[-3,1,0]);
+};
 function build93(world){
  if(flowData93.length)return;
  const p={},stub={};
@@ -642,16 +648,48 @@ function build93(world){
  prev=node;ps=[tee];
  }
  }
+ // Phase 3. N1 outlets share a suction header. A only, B remains unassigned.
+ const pumpIn='G-1004A.IN',pumpOut='G-1004A.OUT',pin=p[pumpIn],pout=p[pumpOut];
+ const spray=(from,to,points,r=.032)=>line(3,from,to,points,r);
+ const sx=-10.29,sy=.57,feed=[sx,sy,pin[2]];
+ let lastTee;
+ for(let n=1;n<=3;n++){
+   const id='T'+n+'.N1',t=stub[id],tee=[sx,sy,t[2]],key='SP.T'+n;
+   spray(id,key,[p[id],t,[t[0],sy,t[2]],tee]);
+   if(n===2)spray('SP.T1',key,[lastTee,tee],.04);
+   if(n>=2)spray(key,'SP.IN',[tee,feed],.04);
+   lastTee=tee;
+ }
+ spray('SP.IN',pumpIn,[feed,[sx,pin[1],pin[2]],pin]);
+ const riserX=-6.65,low=.65,roof=2.79;
+ let lastBase;
+ for(let n=1;n<=4;n++){
+   const unit='R'+n,baseId='SP.'+unit,z=p[unit+'.P3'][2]+.43,base=[riserX,low,z];
+   if(n===1){
+     const x=pout[0]+.34;
+     spray(pumpOut,baseId,[pout,[x,pout[1],pout[2]],[x,low,pout[2]],[x,low,z],base],.04);
+   }else spray('SP.R'+(n-1),baseId,[lastBase,base],.04);
+   lastBase=base;
+   let prev=base,src=baseId;
+   for(let k=3;k<=6;k++){
+     const id=unit+'.P'+k,a=p[id],x=a[0],tee=[x,roof,z],key=baseId+'.J'+k;
+     const via=k===3?[[riserX,roof,z]]:k===6?[[3.75,roof,z],[3.75,roof,z+.87],[4.5,roof,z+.87],[4.5,roof,z]]:[];
+     spray(src,key,[prev,...via,tee]);
+     const y=a[1]+.025;
+     spray(key,id,[tee,[x,y,z],[x,y,a[2]],a],.026);
+     prev=tee;src=key;
+   }
+ }
  for(const row of routes){
  const {system:i,from,to,radius:r,points:q}=row,g=new T.Group(),m=mats93[i];
- groups93[i].add(g);tag(g,['重力收集','井泵輸送','加熱循環'][i]+'｜'+from+' → '+to,'沼液路徑概念審查，管徑與高程待校核。',.2);
+ groups93[i].add(g);tag(g,['重力收集','井泵輸送','加熱循環','噴淋分配'][i]+'｜'+from+' → '+to,'沼液路徑概念審查，管徑與高程待校核。',.2);
  q.forEach((v,k)=>{
  const ball=new T.Mesh(new T.SphereGeometry(r,12,8),m);ball.position.set(...v);g.add(ball);
  if(k)roundPart(g,q[k-1],v,r,r,m,16);
  });
  }
  scene.add(...groups93);flowData93.push(...routes);display93();
- el('flowSummary').textContent='8 個排液口 · 1 座收集井 · 3 座沼液槽';
+ el('flowSummary').textContent='3 座槽 · 8 個排液口 · 16 個噴淋點';
 }
 
 async function initPiping(){
@@ -730,7 +768,7 @@ async function initPiping(){
  el('laneNote').textContent='設備平面外框重疊 '+overlaps.length+' 處。'+overlaps.join('、')+'（未含貨櫃原始網格及土建）';
  el('plan090').onclick=()=>{if(!paths.some(l=>l.cb.checked))paths.forEach(l=>l.cb.click());controls.target.set(-13,0,-6);camera.position.set(-13,36,-5.97);controls.update()};
  el('off090').onclick=()=>paths.forEach(l=>{if(l.cb.checked)l.cb.click()});
- el('savePorts').onclick=()=>{const data={version:'0.9.3-review',units:'m',frame:'Three.js Y up',status:'candidate',routes:flowData93,corridors:paths.map(({cb,...p})=>p),ports:reviews.map(a=>({id:a.id,title:a.title,owner:a.owner,local:a.xyz,axis:a.axis,world:world(a)?.toArray()||null,source:a.source?'legacy':'candidate'})),legacy:prior.map(p=>({id:p.id,owner:p.owner,world:pipeAnchor(p)?.toArray()||null}))};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='BS-093-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+ el('savePorts').onclick=()=>{const data={version:'0.9.4-review',units:'m',frame:'Three.js Y up',status:'candidate',systems:["重力收集","井泵輸送","加熱循環","噴淋分配"],routes:flowData93,corridors:paths.map(({cb,...p})=>p),ports:reviews.map(a=>({id:a.id,title:a.title,owner:a.owner,local:a.xyz,axis:a.axis,world:world(a)?.toArray()||null,source:a.source?'legacy':'candidate'})),legacy:prior.map(p=>({id:p.id,owner:p.owner,world:pipeAnchor(p)?.toArray()||null}))};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='BS-093-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
  reload();syncReview=()=>{sync();if(assembly)build93(world)};refreshPiping();
 }
 function position(){if(!shift||!assembly)return;shift.position.set(0,0,0);shift.rotation.y=angle;assembly.updateWorldMatrix(true,false);groundSourceInverse.copy(assembly.matrixWorld).invert();refreshPiping()}
