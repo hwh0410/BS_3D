@@ -818,7 +818,7 @@ function build93(world){
  gas('BAG.OUT','SCRUB.IN',[out,[out[0]-.43,out[1],out[2]],[out[0]-.43,out[1],-22.65],[si[0],out[1],-22.65],[si[0],si[1],-22.65],si]);
  gas('SCRUB.OUT','GEN.IN',[so,[so[0]+.4,so[1],so[2]],[so[0]+.4,1.61,so[2]],[so[0]+.4,1.61,so[2]+1.4],[gen[0]+.57,1.61,so[2]+1.4],[gen[0]+.57,1.61,gen[2]],[gen[0]+.57,gen[1],gen[2]],gen]);
  // V0.9.9: legacy P&ID candidate corridors; current model endpoints take precedence.
- const thermalJ={"HW1.1002.IN": [-11.63, 0.35, -13.48], "HW1.1002.OUT": [-10.329918962524028, 0.65, -13.351581458429218], "HW1.SPLIT": [-11.48, 0.68, -12.15], "HW2.HX.SUPPLY.RESERVE": [-8.3, -0.85, -5.9], "HW2.HX.RETURN.RESERVE": [-8.1, -0.85, -5.9], "HW2.1005.IN": [-10.13664998362076, 0.35, -13.263742106729024], "HW2.1005.OUT": [-8.83664998362076, 0.65, -13.263742106729024], "CW.1009.IN": [-14.836055299581044, 0.35, -13.044143727478545], "CW.1009.OUT": [-13.536055299581044, 0.65, -13.297273727478546], "HW1.RETURN.TEE": [-10.34, 1, -12.15], "CW.RETURN.TEE": [-12.61, 0.48, -14.45]};
+ const thermalJ={"HW1.1002.IN": [-11.63, 0.35, -13.48], "HW1.1002.OUT": [-10.329918962524028, 0.65, -13.351581458429218], "HW1.SPLIT": [-11.48, 0.68, -12.15], "HW2.HX.SUPPLY.RESERVE": [-8.3, -0.85, -5.9], "HW2.HX.RETURN.RESERVE": [-8.1, -0.85, -5.9], "HW2.1005.IN": [-10.13664998362076, 0.35, -13.263742106729024], "HW2.1005.OUT": [-8.83664998362076, 0.65, -13.263742106729024], "CW.1009.IN": [-14.836055299581044, 0.19, -13.259143727478545], "CW.1009.OUT": [-13.536055299581044, 0.65, -13.297273727478546], "HW1.RETURN.TEE": [-10.34, 1, -12.15], "CW.RETURN.TEE": [-12.61, 0.48, -14.45]};
  const thermalRoutes=[
   {"system": "HW1", "from": "HW1.1002.IN", "to": "G-1002A.IN", "via": [], "radius": 0.04445, "underground": false},
   {"system": "HW1", "from": "G-1002A.OUT", "to": "HW1.1002.OUT", "via": [], "radius": 0.04445, "underground": false},
@@ -834,7 +834,7 @@ function build93(world){
   {"system": "HW2", "from": "D-1005.HW.OUT", "to": "HW2.1005.IN", "via": [[-9.487, 0.525, -16.62], [-10.2, 0.525, -16.62], [-10.2, 0.525, -14.15], [-10.137, 0.35, -14.15]], "radius": 0.04445, "underground": false},
   {"system": "HW2", "from": "HW2.1005.OUT", "to": "HW2.HX.SUPPLY.RESERVE", "via": [[-8.83664998362076, -0.85, -13.263742106729024], [-8.837, -0.85, -6.35], [-8.3, -0.85, -6.35]], "radius": 0.04445, "underground": true},
   {"system": "HW2", "from": "HW2.HX.RETURN.RESERVE", "to": "D-1005.HW.RET", "via": [[-8.1, -0.85, -6.6], [-8.35, -0.85, -6.6], [-8.35, -0.85, -15.811], [-8.35, 0.95, -15.811]], "radius": 0.04445, "underground": true},
-  {"system": "CW", "from": "CW.1009.IN", "to": "G-1009A.IN", "via": [[-14.836, 0.19, -13.044], [-14.836, 0.19, -13.259]], "radius": 0.04445, "underground": false},
+  {"system": "CW", "from": "CW.1009.IN", "to": "G-1009A.IN", "via": [], "radius": 0.04445, "underground": false},
   {"system": "CW", "from": "G-1009A.OUT", "to": "CW.1009.OUT", "via": [[-14.186055299581044, 0.65, -13.297273727478546]], "radius": 0.04445, "underground": false},
   {"system": "CW", "from": "D-1003.CW.OUT", "to": "CW.1009.IN", "via": [[-13.659, 0.18, -16.99], [-14.836, 0.18, -16.99], [-14.836, 0.18, -13.8]], "radius": 0.04445, "underground": false},
   {"system": "CW", "from": "CW.1009.OUT", "to": "E-1002.CW.IN", "via": [[-13.536, 0.96, -13.297], [-12.75, 0.96, -13.297], [-12.75, 0.96, -13.18]], "radius": 0.04445, "underground": false},
